@@ -4,90 +4,54 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[13201][MX][0][SS][None][free1_vpn][2026-11-24][2026-11'
+- name: Telegram:@v2rayng3
+  type: vless
+  server: 169.40.42.35
+  port: 443
+  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+  udp: true
+  tls: true
+  servername: yahoo.com
+  reality-opts:
+    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
+    short-id: c39cc7310a
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: vmess-213
   type: vmess
-  server: 67.220.95.3
+  server: 38.91.107.49
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
-- name: '[9997][US][0][SS][None][ext_raw.githubusercontent.com]['
-  type: ss
-  server: 15.204.246.108
-  port: 8881
-  cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
-  udp: true
-- name: '[OpenRay] 🇨🇦CA-125'
-  type: vless
-  server: 167.17.69.171
-  port: 443
-  uuid: 00144519-7e0d-476b-8d28-435576af9262
-  udp: true
-  tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: ALT8hIGeZEhi0sQFbXP_ntBg8Xo-v7i0YCLrqTnBxRk
-    short-id: 0990d22f
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-- name: '@FarazV2ray'
-  type: ss
-  server: 49.51.39.148
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: LCvps-199-168-136-193-bak8443
-  udp: true
-- name: 🇺🇸 [BL] Сервер 666
-  type: vless
-  server: 15.204.97.206
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  udp: true
-  tls: true
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[13201][MX][0][SS][None][free1_vpn][2026-11-24][2026-11'
-  - '[9997][US][0][SS][None][ext_raw.githubusercontent.com]['
-  - '[OpenRay] 🇨🇦CA-125'
-  - '@FarazV2ray'
-  - 🇺🇸 [BL] Сервер 666
+  - Telegram:@v2rayng3
+  - vmess-213
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[13201][MX][0][SS][None][free1_vpn][2026-11-24][2026-11'
-  - '[9997][US][0][SS][None][ext_raw.githubusercontent.com]['
-  - '[OpenRay] 🇨🇦CA-125'
-  - '@FarazV2ray'
+  - Telegram:@v2rayng3
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🇺🇸 [BL] Сервер 666
+  - vmess-213
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[13201][MX][0][SS][None][free1_vpn][2026-11-24][2026-11'
-  - '[9997][US][0][SS][None][ext_raw.githubusercontent.com]['
-  - '[OpenRay] 🇨🇦CA-125'
-  - '@FarazV2ray'
-  - 🇺🇸 [BL] Сервер 666
+  - Telegram:@v2rayng3
+  - vmess-213
 rules:
 - MATCH,PROXY

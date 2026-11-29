@@ -4,64 +4,90 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇺🇸US_459|1.6MB/s|M003-260806
+- name: '[13201][MX][0][SS][None][free1_vpn][2026-11-24][2026-11'
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: '[9997][US][0][SS][None][ext_raw.githubusercontent.com]['
   type: ss
-  server: 200.102.179.179
-  port: 8388
+  server: 15.204.246.108
+  port: 8881
   cipher: aes-256-gcm
-  password: itzvpn@321
+  password: kDWvXYZoTBcGkC4
   udp: true
-- name: '[7467][US][0][SS][None][ext_raw.githubusercontent.com]['
-  type: ss
-  server: 156.146.38.170
-  port: 443
-  cipher: aes-128-gcm
-  password: shadowsocks
-  udp: true
-- name: خرید وی پی ان ارزان @NoraPingBot
+- name: '[OpenRay] 🇨🇦CA-125'
   type: vless
-  server: 209.200.246.148
+  server: 167.17.69.171
   port: 443
-  uuid: ca52e2b6-fb9f-4dac-b6dc-49da9923f251
+  uuid: 00144519-7e0d-476b-8d28-435576af9262
   udp: true
   tls: true
   servername: www.cloudflare.com
   reality-opts:
-    public-key: uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk
-    short-id: f98843107912e782
-  client-fingerprint: firefox
+    public-key: ALT8hIGeZEhi0sQFbXP_ntBg8Xo-v7i0YCLrqTnBxRk
+    short-id: 0990d22f
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: '@FarazV2ray'
+  type: ss
+  server: 49.51.39.148
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: LCvps-199-168-136-193-bak8443
+  udp: true
+- name: 🇺🇸 [BL] Сервер 666
+  type: vless
+  server: 15.204.97.206
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  udp: true
+  tls: true
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
   flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇺🇸US_459|1.6MB/s|M003-260806
-  - '[7467][US][0][SS][None][ext_raw.githubusercontent.com]['
-  - خرید وی پی ان ارزان @NoraPingBot
+  - '[13201][MX][0][SS][None][free1_vpn][2026-11-24][2026-11'
+  - '[9997][US][0][SS][None][ext_raw.githubusercontent.com]['
+  - '[OpenRay] 🇨🇦CA-125'
+  - '@FarazV2ray'
+  - 🇺🇸 [BL] Сервер 666
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 🇺🇸US_459|1.6MB/s|M003-260806
-  - '[7467][US][0][SS][None][ext_raw.githubusercontent.com]['
-  - خرید وی پی ان ارزان @NoraPingBot
+  - '[13201][MX][0][SS][None][free1_vpn][2026-11-24][2026-11'
+  - '[9997][US][0][SS][None][ext_raw.githubusercontent.com]['
+  - '[OpenRay] 🇨🇦CA-125'
+  - '@FarazV2ray'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🇺🇸US_459|1.6MB/s|M003-260806
+  - 🇺🇸 [BL] Сервер 666
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 🇺🇸US_459|1.6MB/s|M003-260806
-  - '[7467][US][0][SS][None][ext_raw.githubusercontent.com]['
-  - خرید وی پی ان ارزان @NoraPingBot
+  - '[13201][MX][0][SS][None][free1_vpn][2026-11-24][2026-11'
+  - '[9997][US][0][SS][None][ext_raw.githubusercontent.com]['
+  - '[OpenRay] 🇨🇦CA-125'
+  - '@FarazV2ray'
+  - 🇺🇸 [BL] Сервер 666
 rules:
 - MATCH,PROXY

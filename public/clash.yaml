@@ -4,54 +4,44 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: Telegram:@v2rayng3
+- name: 4Nika-a29d40fbc0
   type: vless
-  server: 169.40.42.35
-  port: 443
-  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+  server: 15.204.97.195
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
   udp: true
   tls: true
-  servername: yahoo.com
+  servername: fuck.rkn
   reality-opts:
-    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
-    short-id: c39cc7310a
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
   client-fingerprint: chrome
   flow: xtls-rprx-vision
-- name: vmess-213
-  type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - Telegram:@v2rayng3
-  - vmess-213
+  - 4Nika-a29d40fbc0
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - Telegram:@v2rayng3
+  - 4Nika-a29d40fbc0
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - vmess-213
+  - 4Nika-a29d40fbc0
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - Telegram:@v2rayng3
-  - vmess-213
+  - 4Nika-a29d40fbc0
 rules:
 - MATCH,PROXY

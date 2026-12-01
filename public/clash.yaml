@@ -4,45 +4,86 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 4Sarina-11031
+- name: '[OpenRay] 🇺🇸US-1133'
   type: vless
-  server: minimize-evenness.cdn-content.com
+  server: 169.40.42.89
   port: 443
-  uuid: ecbc4229-e8d3-4607-8f02-fd592c9a0743
+  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
   udp: true
   tls: true
-  servername: minimize-evenness.cdn-content.com
+  servername: yahoo.com
+  reality-opts:
+    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
+    short-id: c39cc7310a
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+- name: vmess-250
+  type: vmess
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: '[11864][US][0][VLESS][None][ext_raw.githubusercontent.c'
+  type: vless
+  server: 15.204.97.219
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  udp: true
+  tls: true
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: minimize-evenness.cdn-content.com
+  flow: xtls-rprx-vision
+- name: 4Kian-7649
+  type: vless
+  server: 15.204.97.216
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  udp: true
+  tls: true
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 4Sarina-11031
+  - '[OpenRay] 🇺🇸US-1133'
+  - vmess-250
+  - '[11864][US][0][VLESS][None][ext_raw.githubusercontent.c'
+  - 4Kian-7649
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 4Sarina-11031
+  - '[OpenRay] 🇺🇸US-1133'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 4Sarina-11031
+  - vmess-250
+  - '[11864][US][0][VLESS][None][ext_raw.githubusercontent.c'
+  - 4Kian-7649
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 4Sarina-11031
+  - '[OpenRay] 🇺🇸US-1133'
+  - vmess-250
+  - '[11864][US][0][VLESS][None][ext_raw.githubusercontent.c'
+  - 4Kian-7649
 rules:
 - MATCH,PROXY

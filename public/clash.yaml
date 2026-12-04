@@ -4,9 +4,9 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[OpenRay] 🇺🇸US-1133'
+- name: '@Vip_Security join us - 567'
   type: vless
-  server: 169.40.42.89
+  server: 169.40.42.231
   port: 443
   uuid: d65cc14c-f53f-4fe2-b262-97856601319c
   udp: true
@@ -15,75 +15,43 @@ proxies:
   reality-opts:
     public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
     short-id: c39cc7310a
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-- name: vmess-250
-  type: vmess
-  server: 84.17.41.2
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: '[11864][US][0][VLESS][None][ext_raw.githubusercontent.c'
-  type: vless
-  server: 15.204.97.219
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  udp: true
-  tls: true
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
   client-fingerprint: chrome
   flow: xtls-rprx-vision
-- name: 4Kian-7649
-  type: vless
-  server: 15.204.97.216
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+- name: '[OpenRay] 🌐XX-1676'
+  type: hysteria2
+  server: promo.betust.net
+  port: 443
+  password: d4ca9415f0eac7897472e1e5b86d2e96
   udp: true
-  tls: true
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
+  sni: promo.betust.net
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[OpenRay] 🇺🇸US-1133'
-  - vmess-250
-  - '[11864][US][0][VLESS][None][ext_raw.githubusercontent.c'
-  - 4Kian-7649
+  - '@Vip_Security join us - 567'
+  - '[OpenRay] 🌐XX-1676'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[OpenRay] 🇺🇸US-1133'
+  - '@Vip_Security join us - 567'
+  - '[OpenRay] 🌐XX-1676'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - vmess-250
-  - '[11864][US][0][VLESS][None][ext_raw.githubusercontent.c'
-  - 4Kian-7649
+  - '@Vip_Security join us - 567'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[OpenRay] 🇺🇸US-1133'
-  - vmess-250
-  - '[11864][US][0][VLESS][None][ext_raw.githubusercontent.c'
-  - 4Kian-7649
+  - '@Vip_Security join us - 567'
+  - '[OpenRay] 🌐XX-1676'
 rules:
 - MATCH,PROXY

@@ -4,54 +4,44 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '@Vip_Security join us - 567'
-  type: vless
-  server: 169.40.42.231
-  port: 443
-  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+- name: vmess-217
+  type: vmess
+  server: 129.146.77.248
+  port: 39495
+  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
+  alterId: 0
+  cipher: auto
   udp: true
-  tls: true
-  servername: yahoo.com
-  reality-opts:
-    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
-    short-id: c39cc7310a
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-- name: '[OpenRay] 🌐XX-1676'
-  type: hysteria2
-  server: promo.betust.net
-  port: 443
-  password: d4ca9415f0eac7897472e1e5b86d2e96
-  udp: true
-  sni: promo.betust.net
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: 129.146.77.248
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '@Vip_Security join us - 567'
-  - '[OpenRay] 🌐XX-1676'
+  - vmess-217
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '@Vip_Security join us - 567'
-  - '[OpenRay] 🌐XX-1676'
+  - vmess-217
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - '@Vip_Security join us - 567'
+  - vmess-217
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '@Vip_Security join us - 567'
-  - '[OpenRay] 🌐XX-1676'
+  - vmess-217
 rules:
 - MATCH,PROXY

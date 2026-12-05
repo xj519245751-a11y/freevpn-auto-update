@@ -4,44 +4,71 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: vmess-217
-  type: vmess
-  server: 129.146.77.248
-  port: 39495
-  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
-  alterId: 0
-  cipher: auto
+- name: By EbraSha-78
+  type: vless
+  server: 69.48.201.136
+  port: 30016
+  uuid: 03dc60cb-a8d4-4226-93fe-0e6cbf77fe5a
   udp: true
   network: ws
   ws-opts:
-    path: /cctv13.m3u8
+    path: /usserver
     headers:
-      Host: 129.146.77.248
+      Host: uspanel.unixzone.us
+- name: 4Sarina-5127
+  type: vless
+  server: uspanel.unixzone.us
+  port: 30016
+  uuid: 03dc60cb-a8d4-4226-93fe-0e6cbf77fe5a
+  udp: true
+  network: ws
+  ws-opts:
+    path: /usserver
+    headers:
+      Host: uspanel.unixzone.us
+- name: 4Sarina-4b0904b24b
+  type: vless
+  server: 23.191.200.207
+  port: 443
+  uuid: 4dc2ee98-b5b7-4aeb-ab95-fcefa87856ee
+  udp: true
+  tls: true
+  servername: dl.google.com
+  reality-opts:
+    public-key: 7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI
+    short-id: ''
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - vmess-217
+  - By EbraSha-78
+  - 4Sarina-5127
+  - 4Sarina-4b0904b24b
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - vmess-217
+  - By EbraSha-78
+  - 4Sarina-5127
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - vmess-217
+  - 4Sarina-4b0904b24b
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - vmess-217
+  - By EbraSha-78
+  - 4Sarina-5127
+  - 4Sarina-4b0904b24b
 rules:
 - MATCH,PROXY

@@ -4,9 +4,23 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[OpenRay] 🇺🇸US-1152'
+- name: '@ghand_sheken'
+  type: ss
+  server: 67.220.73.178
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[9690][US][0][SS][None][ext_raw.githubusercontent.com]['
+  type: ss
+  server: 38.107.226.140
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[11295][US][0][VLESS][None][ext_raw.githubusercontent.c'
   type: vless
-  server: 169.40.42.89
+  server: 45.144.112.55
   port: 443
   uuid: d65cc14c-f53f-4fe2-b262-97856601319c
   udp: true
@@ -15,46 +29,38 @@ proxies:
   reality-opts:
     public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
     short-id: c39cc7310a
-  client-fingerprint: ios
+  client-fingerprint: chrome
   flow: xtls-rprx-vision
-- name: channel:ext_raw.githubusercontent.com|post_date:2026-12
-  type: vmess
-  server: 162.251.62.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[OpenRay] 🇺🇸US-1152'
-  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - '@ghand_sheken'
+  - '[9690][US][0][SS][None][ext_raw.githubusercontent.com]['
+  - '[11295][US][0][VLESS][None][ext_raw.githubusercontent.c'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[OpenRay] 🇺🇸US-1152'
-  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - '@ghand_sheken'
+  - '[9690][US][0][SS][None][ext_raw.githubusercontent.com]['
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - '[OpenRay] 🇺🇸US-1152'
+  - '[11295][US][0][VLESS][None][ext_raw.githubusercontent.c'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[OpenRay] 🇺🇸US-1152'
-  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - '@ghand_sheken'
+  - '[9690][US][0][SS][None][ext_raw.githubusercontent.com]['
+  - '[11295][US][0][VLESS][None][ext_raw.githubusercontent.c'
 rules:
 - MATCH,PROXY

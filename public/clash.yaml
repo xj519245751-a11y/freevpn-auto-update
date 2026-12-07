@@ -4,39 +4,67 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: vmess-248
+- name: '[11606][US][0][SS][None][ext_raw.githubusercontent.com]'
+  type: ss
+  server: 149.40.57.134
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '@ConfigV2RayNG'
+  type: vless
+  server: 47.253.226.114
+  port: 443
+  uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
+  udp: true
+  tls: true
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
+    short-id: ''
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: vmess-3
   type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 172.111.36.123
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
+  tls: true
+  servername: xmfhlpy.com
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - vmess-248
+  - '[11606][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - '@ConfigV2RayNG'
+  - vmess-3
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - vmess-248
+  - '[11606][US][0][SS][None][ext_raw.githubusercontent.com]'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - vmess-248
+  - '[11606][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - '@ConfigV2RayNG'
+  - vmess-3
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - vmess-248
+  - '[11606][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - '@ConfigV2RayNG'
+  - vmess-3
 rules:
 - MATCH,PROXY

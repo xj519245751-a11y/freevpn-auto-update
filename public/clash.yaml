@@ -4,38 +4,44 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[11744][DE][0][SS][None][free1_vpn][2026-12-05][2026-12'
-  type: ss
-  server: 185.176.204.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
+  type: vless
+  server: 169.40.42.74
+  port: 443
+  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
   udp: true
+  tls: true
+  servername: yahoo.com
+  reality-opts:
+    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
+    short-id: c39cc7310a
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[11744][DE][0][SS][None][free1_vpn][2026-12-05][2026-12'
+  - '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[11744][DE][0][SS][None][free1_vpn][2026-12-05][2026-12'
+  - '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - '[11744][DE][0][SS][None][free1_vpn][2026-12-05][2026-12'
+  - '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[11744][DE][0][SS][None][free1_vpn][2026-12-05][2026-12'
+  - '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
 rules:
 - MATCH,PROXY

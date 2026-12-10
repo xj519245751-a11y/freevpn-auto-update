@@ -4,44 +4,45 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
+- name: '[OpenRay] 🌐XX-1'
   type: vless
-  server: 169.40.42.74
+  server: 104.21.90.210
   port: 443
-  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+  uuid: 767b6340-96dc-4aa0-8013-a8af7513d920
   udp: true
   tls: true
-  servername: yahoo.com
-  reality-opts:
-    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
-    short-id: c39cc7310a
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
+  servername: c7dabe95.proxy-978.pages.dev
+  client-fingerprint: random
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: c7dabe95.proxy-978.pages.dev
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
+  - '[OpenRay] 🌐XX-1'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
+  - '[OpenRay] 🌐XX-1'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
+  - '[OpenRay] 🌐XX-1'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[12889][DE][0][VLESS][None][ext_raw.githubusercontent.c'
+  - '[OpenRay] 🌐XX-1'
 rules:
 - MATCH,PROXY

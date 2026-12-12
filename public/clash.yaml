@@ -4,45 +4,49 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[OpenRay] 🌐XX-1'
-  type: vless
-  server: 104.21.90.210
-  port: 443
-  uuid: 767b6340-96dc-4aa0-8013-a8af7513d920
+- name: vmess-238
+  type: vmess
+  server: 169.197.142.22
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
   udp: true
-  tls: true
-  servername: c7dabe95.proxy-978.pages.dev
-  client-fingerprint: random
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: c7dabe95.proxy-978.pages.dev
+- name: '[8477][GB][0][SS][None][flyv2ray][2026-12-07][2026-12-1'
+  type: ss
+  server: 141.98.101.178
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
+  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[OpenRay] 🌐XX-1'
+  - vmess-238
+  - '[8477][GB][0][SS][None][flyv2ray][2026-12-07][2026-12-1'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[OpenRay] 🌐XX-1'
+  - vmess-238
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - '[OpenRay] 🌐XX-1'
+  - vmess-238
+  - '[8477][GB][0][SS][None][flyv2ray][2026-12-07][2026-12-1'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[OpenRay] 🌐XX-1'
+  - vmess-238
+  - '[8477][GB][0][SS][None][flyv2ray][2026-12-07][2026-12-1'
 rules:
 - MATCH,PROXY

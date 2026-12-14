@@ -4,68 +4,48 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 4FreeIran-5080
-  type: vless
-  server: 69.48.201.136
-  port: 30016
-  uuid: 03dc60cb-a8d4-4226-93fe-0e6cbf77fe5a
-  udp: true
-  network: ws
-  ws-opts:
-    path: /usserver
-    headers:
-      Host: uspanel.unixzone.us
-- name: '[8721][ES][0][SS][None][ext_raw.githubusercontent.com]['
+- name: 🇺🇸 United States 138
   type: ss
-  server: 5.188.181.201
-  port: 9011
-  cipher: aes-256-cfb
-  password: M3t2ZEQcMGRWBjRa
+  server: 38.22.17.219
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[OpenRay] 🌐XX-1'
-  type: vless
-  server: 104.21.90.210
-  port: 443
-  uuid: 767b6340-96dc-4aa0-8013-a8af7513d920
+- name: '@OutlineReleasedKey'
+  type: hysteria2
+  server: 91.211.27.231
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
   udp: true
-  tls: true
-  servername: c7dabe95.proxy-978.pages.dev
-  client-fingerprint: random
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: c7dabe95.proxy-978.pages.dev
+  sni: 91.211.27.231
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 4FreeIran-5080
-  - '[8721][ES][0][SS][None][ext_raw.githubusercontent.com]['
-  - '[OpenRay] 🌐XX-1'
+  - 🇺🇸 United States 138
+  - '@OutlineReleasedKey'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 4FreeIran-5080
+  - 🇺🇸 United States 138
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - '[8721][ES][0][SS][None][ext_raw.githubusercontent.com]['
-  - '[OpenRay] 🌐XX-1'
+  - 🇺🇸 United States 138
+  - '@OutlineReleasedKey'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 4FreeIran-5080
-  - '[8721][ES][0][SS][None][ext_raw.githubusercontent.com]['
-  - '[OpenRay] 🌐XX-1'
+  - 🇺🇸 United States 138
+  - '@OutlineReleasedKey'
 rules:
 - MATCH,PROXY

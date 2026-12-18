@@ -4,77 +4,44 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: vmess-213
-  type: vmess
-  server: 178.93.212.231
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[1056][US][0][VLESS][None][ext_raw.githubusercontent.co'
+- name: '[OpenRay] 🇺🇸US-484'
   type: vless
-  server: 47.253.226.114
+  server: 5.161.29.23
   port: 443
-  uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
+  uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135
   udp: true
   tls: true
-  servername: www.cloudflare.com
+  servername: www.python.org
   reality-opts:
-    public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
-    short-id: ''
+    public-key: IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk
+    short-id: f79125b987dc2e81
   client-fingerprint: chrome
   flow: xtls-rprx-vision
-- name: 🌟 @MTproxy22_v2ray
-  type: ss
-  server: 149.40.57.134
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[11810][US][0][SS][None][FreakConfig][2026-12-15][2026-'
-  type: ss
-  server: 173.244.56.9
-  port: 443
-  cipher: aes-128-gcm
-  password: shadowsocks
-  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - vmess-213
-  - '[1056][US][0][VLESS][None][ext_raw.githubusercontent.co'
-  - 🌟 @MTproxy22_v2ray
-  - '[11810][US][0][SS][None][FreakConfig][2026-12-15][2026-'
+  - '[OpenRay] 🇺🇸US-484'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - vmess-213
-  - '[1056][US][0][VLESS][None][ext_raw.githubusercontent.co'
-  - 🌟 @MTproxy22_v2ray
-  - '[11810][US][0][SS][None][FreakConfig][2026-12-15][2026-'
+  - '[OpenRay] 🇺🇸US-484'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - vmess-213
+  - '[OpenRay] 🇺🇸US-484'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - vmess-213
-  - '[1056][US][0][VLESS][None][ext_raw.githubusercontent.co'
-  - 🌟 @MTproxy22_v2ray
-  - '[11810][US][0][SS][None][FreakConfig][2026-12-15][2026-'
+  - '[OpenRay] 🇺🇸US-484'
 rules:
 - MATCH,PROXY

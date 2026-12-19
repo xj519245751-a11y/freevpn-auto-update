@@ -4,80 +4,76 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇺🇸_美国 (138)
+- name: filembad-257
+  type: vless
+  server: 173.232.182.79
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: 🇺🇸US_1139|1.0MB/s|F003-260618
   type: ss
-  server: 62.169.132.9
+  server: 67.220.95.43
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: vmess-238
+- name: '[OpenRay] 🇺🇸US-481'
+  type: ss
+  server: 198.98.53.130
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: eDfN7SODQceIOmIAbtJJtK
+  udp: true
+- name: vmess-226
   type: vmess
-  server: 38.64.138.187
-  port: 1270
+  server: 68.67.199.114
+  port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🌐سرور 32 | Aza-27| MTSRVRS
-  type: ss
-  server: 168.63.59.158
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: SOCeutou0IxUxO8h
-  udp: true
-- name: '[13572][DE][0][SS][None][free1_vpn][2026-12-04][2026-12'
-  type: ss
-  server: 185.176.204.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[11541][GB][0][SS][None][None][Unknown][Unknown]'
-  type: ss
-  server: 141.98.101.182
-  port: 443
-  cipher: aes-128-gcm
-  password: shadowsocks
-  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇺🇸_美国 (138)
-  - vmess-238
-  - 🌐سرور 32 | Aza-27| MTSRVRS
-  - '[13572][DE][0][SS][None][free1_vpn][2026-12-04][2026-12'
-  - '[11541][GB][0][SS][None][None][Unknown][Unknown]'
+  - filembad-257
+  - 🇺🇸US_1139|1.0MB/s|F003-260618
+  - '[OpenRay] 🇺🇸US-481'
+  - vmess-226
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 🇺🇸_美国 (138)
-  - vmess-238
+  - filembad-257
+  - 🇺🇸US_1139|1.0MB/s|F003-260618
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🌐سرور 32 | Aza-27| MTSRVRS
-  - '[13572][DE][0][SS][None][free1_vpn][2026-12-04][2026-12'
-  - '[11541][GB][0][SS][None][None][Unknown][Unknown]'
+  - '[OpenRay] 🇺🇸US-481'
+  - vmess-226
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 🇺🇸_美国 (138)
-  - vmess-238
-  - 🌐سرور 32 | Aza-27| MTSRVRS
-  - '[13572][DE][0][SS][None][free1_vpn][2026-12-04][2026-12'
-  - '[11541][GB][0][SS][None][None][Unknown][Unknown]'
+  - filembad-257
+  - 🇺🇸US_1139|1.0MB/s|F003-260618
+  - '[OpenRay] 🇺🇸US-481'
+  - vmess-226
 rules:
 - MATCH,PROXY

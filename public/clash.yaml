@@ -4,76 +4,39 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: filembad-257
-  type: vless
-  server: 173.232.182.79
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-- name: 🇺🇸US_1139|1.0MB/s|F003-260618
-  type: ss
-  server: 67.220.95.43
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[OpenRay] 🇺🇸US-481'
-  type: ss
-  server: 198.98.53.130
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: eDfN7SODQceIOmIAbtJJtK
-  udp: true
-- name: vmess-226
+- name: vmess-240
   type: vmess
-  server: 68.67.199.114
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
-  tls: true
-  servername: xmfhlpy.com
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - filembad-257
-  - 🇺🇸US_1139|1.0MB/s|F003-260618
-  - '[OpenRay] 🇺🇸US-481'
-  - vmess-226
+  - vmess-240
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - filembad-257
-  - 🇺🇸US_1139|1.0MB/s|F003-260618
+  - vmess-240
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - '[OpenRay] 🇺🇸US-481'
-  - vmess-226
+  - vmess-240
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - filembad-257
-  - 🇺🇸US_1139|1.0MB/s|F003-260618
-  - '[OpenRay] 🇺🇸US-481'
-  - vmess-226
+  - vmess-240
 rules:
 - MATCH,PROXY

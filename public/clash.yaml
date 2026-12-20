@@ -4,53 +4,57 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: US   VLESS-TCP-RLT - PONYNET  199.195.254.136
-  type: vless
-  server: 199.195.254.136
-  port: 27393
-  uuid: a3d18bab-1760-4002-8d81-41cb3b9fa77a
-  udp: true
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w
-    short-id: a827c5c49e9bcf48
-  client-fingerprint: chrome
-- name: channel:ext_raw.githubusercontent.com|post_date:-2
+- name: vmess-218
   type: vmess
-  server: 84.17.41.2
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 178.93.212.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸[openproxylist.com] vless-US
+  type: vless
+  server: 40.27.216.79
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - US   VLESS-TCP-RLT - PONYNET  199.195.254.136
-  - channel:ext_raw.githubusercontent.com|post_date:-2
+  - vmess-218
+  - 🇺🇸[openproxylist.com] vless-US
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - US   VLESS-TCP-RLT - PONYNET  199.195.254.136
+  - vmess-218
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - channel:ext_raw.githubusercontent.com|post_date:-2
+  - vmess-218
+  - 🇺🇸[openproxylist.com] vless-US
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - US   VLESS-TCP-RLT - PONYNET  199.195.254.136
-  - channel:ext_raw.githubusercontent.com|post_date:-2
+  - vmess-218
+  - 🇺🇸[openproxylist.com] vless-US
 rules:
 - MATCH,PROXY

@@ -4,39 +4,38 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: vmess-240
-  type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
+- name: 🇺🇸US_1576|1.2MB/s|P002-260618
+  type: ss
+  server: 23.154.136.113
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - vmess-240
+  - 🇺🇸US_1576|1.2MB/s|P002-260618
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - vmess-240
+  - 🇺🇸US_1576|1.2MB/s|P002-260618
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - vmess-240
+  - 🇺🇸US_1576|1.2MB/s|P002-260618
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - vmess-240
+  - 🇺🇸US_1576|1.2MB/s|P002-260618
 rules:
 - MATCH,PROXY

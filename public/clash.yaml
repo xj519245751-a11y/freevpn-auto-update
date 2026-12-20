@@ -4,38 +4,53 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇺🇸US_1576|1.2MB/s|P002-260618
-  type: ss
-  server: 23.154.136.113
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: US   VLESS-TCP-RLT - PONYNET  199.195.254.136
+  type: vless
+  server: 199.195.254.136
+  port: 27393
+  uuid: a3d18bab-1760-4002-8d81-41cb3b9fa77a
+  udp: true
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w
+    short-id: a827c5c49e9bcf48
+  client-fingerprint: chrome
+- name: channel:ext_raw.githubusercontent.com|post_date:-2
+  type: vmess
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
   udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇺🇸US_1576|1.2MB/s|P002-260618
+  - US   VLESS-TCP-RLT - PONYNET  199.195.254.136
+  - channel:ext_raw.githubusercontent.com|post_date:-2
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 🇺🇸US_1576|1.2MB/s|P002-260618
+  - US   VLESS-TCP-RLT - PONYNET  199.195.254.136
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🇺🇸US_1576|1.2MB/s|P002-260618
+  - channel:ext_raw.githubusercontent.com|post_date:-2
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 🇺🇸US_1576|1.2MB/s|P002-260618
+  - US   VLESS-TCP-RLT - PONYNET  199.195.254.136
+  - channel:ext_raw.githubusercontent.com|post_date:-2
 rules:
 - MATCH,PROXY

@@ -4,67 +4,86 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇺🇸US_627|833KB/s|A004-260618
+- name: '[10512][US][0][SS][None][ext_raw.githubusercontent.com]'
   type: ss
-  server: 38.91.100.187
+  server: 149.40.57.133
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '@Vip_Security join us - 234'
+- name: 4FreeIran-76dcc3be77
   type: vless
-  server: 159.89.87.21
-  port: 28190
-  uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+  server: 31.56.102.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   tls: true
-  servername: aws.amazon.com
+  servername: cloudflare.com
   reality-opts:
-    public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
-    short-id: ''
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   flow: xtls-rprx-vision
-- name: vmess-217
+- name: vmess-228
   type: vmess
-  server: 69.33.238.6
-  port: 11371
+  server: 92.113.194.8
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: 🇺🇸US_886|2.6MB/s|A004-260618
+  type: ss
+  server: 185.242.5.122
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇳🇱NL_81|586KB/s|F003-260618
+  type: ss
+  server: 217.217.212.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇺🇸US_627|833KB/s|A004-260618
-  - '@Vip_Security join us - 234'
-  - vmess-217
+  - '[10512][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - 4FreeIran-76dcc3be77
+  - vmess-228
+  - 🇺🇸US_886|2.6MB/s|A004-260618
+  - 🇳🇱NL_81|586KB/s|F003-260618
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 🇺🇸US_627|833KB/s|A004-260618
-  - '@Vip_Security join us - 234'
-  - vmess-217
+  - '[10512][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - 4FreeIran-76dcc3be77
+  - vmess-228
+  - 🇺🇸US_886|2.6MB/s|A004-260618
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🇺🇸US_627|833KB/s|A004-260618
+  - 🇳🇱NL_81|586KB/s|F003-260618
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 🇺🇸US_627|833KB/s|A004-260618
-  - '@Vip_Security join us - 234'
-  - vmess-217
+  - '[10512][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - 4FreeIran-76dcc3be77
+  - vmess-228
+  - 🇺🇸US_886|2.6MB/s|A004-260618
+  - 🇳🇱NL_81|586KB/s|F003-260618
 rules:
 - MATCH,PROXY

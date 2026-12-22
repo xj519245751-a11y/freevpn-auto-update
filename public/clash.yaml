@@ -4,16 +4,29 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[10512][US][0][SS][None][ext_raw.githubusercontent.com]'
+- name: '[13290][US][0][SS][None][Outline_Vpn][2026-10-22][2026-'
   type: ss
-  server: 149.40.57.133
+  server: 185.230.230.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 4FreeIran-76dcc3be77
+- name: '[OpenRay] 🇺🇸US-980'
   type: vless
-  server: 31.56.102.7
+  server: 159.89.87.21
+  port: 28190
+  uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+  udp: true
+  tls: true
+  servername: aws.amazon.com
+  reality-opts:
+    public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    short-id: ''
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: 🇺🇸US_874|8.4MB/s|F003-260618
+  type: vless
+  server: 45.43.206.133
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -24,66 +37,37 @@ proxies:
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
   flow: xtls-rprx-vision
-- name: vmess-228
-  type: vmess
-  server: 92.113.194.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸US_886|2.6MB/s|A004-260618
-  type: ss
-  server: 185.242.5.122
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇳🇱NL_81|586KB/s|F003-260618
-  type: ss
-  server: 217.217.212.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[10512][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - 4FreeIran-76dcc3be77
-  - vmess-228
-  - 🇺🇸US_886|2.6MB/s|A004-260618
-  - 🇳🇱NL_81|586KB/s|F003-260618
+  - '[13290][US][0][SS][None][Outline_Vpn][2026-10-22][2026-'
+  - '[OpenRay] 🇺🇸US-980'
+  - 🇺🇸US_874|8.4MB/s|F003-260618
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[10512][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - 4FreeIran-76dcc3be77
-  - vmess-228
-  - 🇺🇸US_886|2.6MB/s|A004-260618
+  - '[13290][US][0][SS][None][Outline_Vpn][2026-10-22][2026-'
+  - '[OpenRay] 🇺🇸US-980'
+  - 🇺🇸US_874|8.4MB/s|F003-260618
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🇳🇱NL_81|586KB/s|F003-260618
+  - '[13290][US][0][SS][None][Outline_Vpn][2026-10-22][2026-'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[10512][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - 4FreeIran-76dcc3be77
-  - vmess-228
-  - 🇺🇸US_886|2.6MB/s|A004-260618
-  - 🇳🇱NL_81|586KB/s|F003-260618
+  - '[13290][US][0][SS][None][Outline_Vpn][2026-10-22][2026-'
+  - '[OpenRay] 🇺🇸US-980'
+  - 🇺🇸US_874|8.4MB/s|F003-260618
 rules:
 - MATCH,PROXY

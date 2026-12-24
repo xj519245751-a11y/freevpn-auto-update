@@ -4,64 +4,38 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇺🇸US_821|1.1MB/s|A004-260618
+- name: ✅@vmessprotocol
   type: ss
-  server: 66.185.30.132
+  server: 178.93.212.207
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: vmess-208
-  type: vmess
-  server: 169.197.142.22
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: 4Nika-ad59b35b6e
-  type: vless
-  server: 50.3.39.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇺🇸US_821|1.1MB/s|A004-260618
-  - vmess-208
-  - 4Nika-ad59b35b6e
+  - ✅@vmessprotocol
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 🇺🇸US_821|1.1MB/s|A004-260618
-  - vmess-208
+  - ✅@vmessprotocol
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 4Nika-ad59b35b6e
+  - ✅@vmessprotocol
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 🇺🇸US_821|1.1MB/s|A004-260618
-  - vmess-208
-  - 4Nika-ad59b35b6e
+  - ✅@vmessprotocol
 rules:
 - MATCH,PROXY

@@ -4,38 +4,85 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: ✅@vmessprotocol
+- name: 🇺🇸US_2130|1.2MB/s|B007-260618
   type: ss
-  server: 178.93.212.207
+  server: 23.108.41.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: channel:ext_raw.githubusercontent.com|post_date:2026-12
+  type: vmess
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🌐 @MDvpnSEC
+  type: ss
+  server: 15.204.247.244
+  port: 443
+  cipher: aes-256-gcm
+  password: pKEW8JPByTVTLtM
+  udp: true
+- name: '[11548][US][0][SS][None][ext_raw.githubusercontent.com]'
+  type: ss
+  server: 67.220.71.29
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[OpenRay] 🇨🇭CH-1'
+  type: vless
+  server: 178.83.96.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - ✅@vmessprotocol
+  - 🇺🇸US_2130|1.2MB/s|B007-260618
+  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - 🌐 @MDvpnSEC
+  - '[11548][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - '[OpenRay] 🇨🇭CH-1'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - ✅@vmessprotocol
+  - 🇺🇸US_2130|1.2MB/s|B007-260618
+  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - 🌐 @MDvpnSEC
+  - '[11548][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - '[OpenRay] 🇨🇭CH-1'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - ✅@vmessprotocol
+  - 🇺🇸US_2130|1.2MB/s|B007-260618
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - ✅@vmessprotocol
+  - 🇺🇸US_2130|1.2MB/s|B007-260618
+  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - 🌐 @MDvpnSEC
+  - '[11548][US][0][SS][None][ext_raw.githubusercontent.com]'
+  - '[OpenRay] 🇨🇭CH-1'
 rules:
 - MATCH,PROXY

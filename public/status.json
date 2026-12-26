@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-25T21:28:06Z",
+  "generatedAt": "2026-12-26T06:01:24Z",
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/1.txt",
       "status": "ok",
-      "entries": 5229
+      "entries": 5857
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/2.txt",
@@ -19,17 +19,17 @@
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/4.txt",
       "status": "ok",
-      "entries": 345
+      "entries": 354
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/5.txt",
       "status": "ok",
-      "entries": 349
+      "entries": 366
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/6.txt",
       "status": "ok",
-      "entries": 38
+      "entries": 150
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/7.txt",
@@ -39,17 +39,17 @@
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/8.txt",
       "status": "ok",
-      "entries": 260
+      "entries": 275
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/9.txt",
       "status": "ok",
-      "entries": 212
+      "entries": 213
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/10.txt",
       "status": "ok",
-      "entries": 7936
+      "entries": 7795
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/11.txt",
@@ -59,32 +59,32 @@
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/12.txt",
       "status": "ok",
-      "entries": 561
+      "entries": 838
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/13.txt",
       "status": "ok",
-      "entries": 3421
+      "entries": 3415
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/14.txt",
       "status": "ok",
-      "entries": 18075
+      "entries": 17877
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/15.txt",
       "status": "ok",
-      "entries": 504
+      "entries": 526
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/16.txt",
       "status": "ok",
-      "entries": 10
+      "entries": 20
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/17.txt",
       "status": "ok",
-      "entries": 1204
+      "entries": 1272
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/18.txt",
@@ -94,12 +94,12 @@
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/19.txt",
       "status": "ok",
-      "entries": 1816
+      "entries": 1792
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/20.txt",
       "status": "ok",
-      "entries": 2125
+      "entries": 2136
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/21.txt",
@@ -114,12 +114,12 @@
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/23.txt",
       "status": "ok",
-      "entries": 288
+      "entries": 3546
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/24.txt",
       "status": "ok",
-      "entries": 776
+      "entries": 783
     },
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/25.txt",
@@ -129,7 +129,7 @@
     {
       "url": "https://raw.githubusercontent.com/aneek0/goida-vpn-configs/refs/heads/main/githubmirror/26.txt",
       "status": "ok",
-      "entries": 4380
+      "entries": 4355
     },
     {
       "url": "https://radarhub.top/v2ray.txt",
@@ -139,32 +139,32 @@
     {
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS%2BAll_RUS.txt",
       "status": "ok",
-      "entries": 137
+      "entries": 223
     },
     {
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt",
       "status": "ok",
-      "entries": 294
+      "entries": 1430
     },
     {
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS_mobile.txt",
       "status": "ok",
-      "entries": 148
+      "entries": 150
     },
     {
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/Vless-Reality-White-Lists-Rus-Mobile.txt",
       "status": "ok",
-      "entries": 27
+      "entries": 13
     },
     {
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
       "status": "ok",
-      "entries": 32
+      "entries": 13
     },
     {
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-checked.txt",
       "status": "ok",
-      "entries": 10
+      "entries": 5
     },
     {
       "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-SNI-RU-all.txt",
@@ -172,46 +172,97 @@
       "entries": 0
     }
   ],
-  "uniqueInputLines": 461284,
-  "parsedCandidates": 228,
-  "parseErrors": 19,
-  "testedNodes": 228,
-  "reachableNodes": 9,
-  "stableNodes": 8,
+  "uniqueInputLines": 465541,
+  "parsedCandidates": 233,
+  "parseErrors": 17,
+  "testedNodes": 233,
+  "reachableNodes": 17,
+  "stableNodes": 17,
   "testRounds": 3,
   "requiredSuccessesPerNode": 6,
-  "deduplicatedCandidates": 228,
+  "deduplicatedCandidates": 233,
   "speedTest": {
     "url": "https://speed.cloudflare.com/__down?bytes=524288",
     "sampleBytesTarget": 524288,
-    "successful": 1,
+    "successful": 6,
     "failed": 0,
     "scope": "GitHub Actions runner only; not representative of the user's device/network"
   },
-  "nearDuplicateGroups": [],
+  "nearDuplicateGroups": [
+    [
+      {
+        "name": "vmess-216",
+        "server": "178.93.212.222"
+      },
+      {
+        "name": "vmess-217",
+        "server": "45.43.206.105"
+      }
+    ]
+  ],
   "nearDuplicatePolicy": "diagnostic only; candidates are retained until device-side validation",
-  "publishedNodes": 1,
+  "publishedNodes": 6,
   "maxNodes": 250,
   "maxPublish": 100,
   "preferredLatencyMs": 200,
   "hardLatencyCeilingMs": 300,
-  "preferredNodes": 0,
-  "backupNodes": 1,
-  "excludedStableOverCeiling": 7,
+  "preferredNodes": 3,
+  "backupNodes": 3,
+  "excludedStableOverCeiling": 11,
   "testUrls": [
     "https://www.gstatic.com/generate_204",
     "https://cp.cloudflare.com/generate_204"
   ],
   "latencyMs": {
-    "min": 234,
-    "median": 234,
-    "max": 234
+    "min": 83,
+    "median": 208,
+    "max": 284
   },
   "topNodes": [
     {
-      "name": "[11522][US][0][SS][None][vpn_tehran][2026-10-31][2026-1",
-      "medianDelayMs": 234,
-      "throughputMbps": 5.903,
+      "name": "vmess-2",
+      "medianDelayMs": 83,
+      "throughputMbps": 27.273,
+      "speedTestError": null,
+      "passedChecks": 6,
+      "requiredChecks": 6
+    },
+    {
+      "name": "Channel id: @ConfigV2RayNG 🇺🇸",
+      "medianDelayMs": 132,
+      "throughputMbps": 11.922,
+      "speedTestError": null,
+      "passedChecks": 6,
+      "requiredChecks": 6
+    },
+    {
+      "name": "vmess-216",
+      "medianDelayMs": 151,
+      "throughputMbps": 3.423,
+      "speedTestError": null,
+      "passedChecks": 6,
+      "requiredChecks": 6
+    },
+    {
+      "name": "vmess-217",
+      "medianDelayMs": 208,
+      "throughputMbps": 9.321,
+      "speedTestError": null,
+      "passedChecks": 6,
+      "requiredChecks": 6
+    },
+    {
+      "name": "@meliproxyy",
+      "medianDelayMs": 249,
+      "throughputMbps": 9.052,
+      "speedTestError": null,
+      "passedChecks": 6,
+      "requiredChecks": 6
+    },
+    {
+      "name": "[OpenRay] 🇬🇧GB-557",
+      "medianDelayMs": 284,
+      "throughputMbps": 4.807,
       "speedTestError": null,
       "passedChecks": 6,
       "requiredChecks": 6

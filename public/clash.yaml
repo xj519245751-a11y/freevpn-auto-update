@@ -4,9 +4,34 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 4FreeIran-26d9a92636
+- name: vmess-219
+  type: vmess
+  server: 162.251.61.46
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: filembad-98
+  type: ss
+  server: 185.215.132.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: vmess-230
+  type: vmess
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: '[OpenRay] 🇺🇸US-1721'
   type: vless
-  server: 169.197.141.226
+  server: 38.91.101.196
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -15,45 +40,69 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
+  client-fingerprint: firefox
   flow: xtls-rprx-vision
-- name: vmess-218
+- name: vmess-241
   type: vmess
-  server: 45.43.206.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: 38.110.1.246
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
+- name: 4Kian-d4b66dda0a
+  type: vless
+  server: barbered-mattocks.video-streams.org
+  port: 443
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  udp: true
   tls: true
-  servername: xmfhlpy.com
+  servername: barbered-mattocks.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: barbered-mattocks.video-streams.org
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 4FreeIran-26d9a92636
-  - vmess-218
+  - vmess-219
+  - filembad-98
+  - vmess-230
+  - '[OpenRay] 🇺🇸US-1721'
+  - vmess-241
+  - 4Kian-d4b66dda0a
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 4FreeIran-26d9a92636
+  - vmess-219
+  - filembad-98
+  - vmess-230
+  - '[OpenRay] 🇺🇸US-1721'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - vmess-218
+  - vmess-241
+  - 4Kian-d4b66dda0a
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 4FreeIran-26d9a92636
-  - vmess-218
+  - vmess-219
+  - filembad-98
+  - vmess-230
+  - '[OpenRay] 🇺🇸US-1721'
+  - vmess-241
+  - 4Kian-d4b66dda0a
 rules:
 - MATCH,PROXY

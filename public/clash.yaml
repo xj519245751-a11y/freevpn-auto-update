@@ -4,56 +4,9 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[OpenRay] 🇺🇸US-557'
-  type: vless
-  server: 173.232.182.43
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: firefox
-  flow: xtls-rprx-vision
-- name: '[10357][US][0][SS][None][ext_raw.githubusercontent.com]'
-  type: ss
-  server: 23.154.136.236
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[10482][US][0][SS][None][ext_raw.githubusercontent.com]'
-  type: ss
-  server: 38.91.101.116
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: US   SHADOWSOCKS-TCP-NTLS - AS-GLOBALTELEHOST  169.197.
-  type: ss
-  server: 169.197.141.29
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[OpenRay] 🇺🇸US-1114'
-  type: vless
-  server: 185.215.133.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: random
-  flow: xtls-rprx-vision
-- name: vmess-220
+- name: vmess-2
   type: vmess
-  server: 45.43.206.161
+  server: 38.64.138.187
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -61,77 +14,41 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸US_1765|775KB/s|A004-260618
-  type: vless
-  server: 68.67.199.106
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: 🇺🇸US_2886|1.2MB/s|M003-260806
+  type: ss
+  server: 67.220.85.167
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-- name: '[OpenRay] 🇺🇸US-1704'
-  type: vless
-  server: 193.151.161.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[OpenRay] 🇺🇸US-557'
-  - '[10357][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - '[10482][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - US   SHADOWSOCKS-TCP-NTLS - AS-GLOBALTELEHOST  169.197.
-  - '[OpenRay] 🇺🇸US-1114'
-  - vmess-220
-  - 🇺🇸US_1765|775KB/s|A004-260618
-  - '[OpenRay] 🇺🇸US-1704'
+  - vmess-2
+  - 🇺🇸US_2886|1.2MB/s|M003-260806
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[OpenRay] 🇺🇸US-557'
-  - '[10357][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - '[10482][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - US   SHADOWSOCKS-TCP-NTLS - AS-GLOBALTELEHOST  169.197.
-  - '[OpenRay] 🇺🇸US-1114'
-  - vmess-220
+  - vmess-2
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🇺🇸US_1765|775KB/s|A004-260618
-  - '[OpenRay] 🇺🇸US-1704'
+  - vmess-2
+  - 🇺🇸US_2886|1.2MB/s|M003-260806
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[OpenRay] 🇺🇸US-557'
-  - '[10357][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - '[10482][US][0][SS][None][ext_raw.githubusercontent.com]'
-  - US   SHADOWSOCKS-TCP-NTLS - AS-GLOBALTELEHOST  169.197.
-  - '[OpenRay] 🇺🇸US-1114'
-  - vmess-220
-  - 🇺🇸US_1765|775KB/s|A004-260618
-  - '[OpenRay] 🇺🇸US-1704'
+  - vmess-2
+  - 🇺🇸US_2886|1.2MB/s|M003-260806
 rules:
 - MATCH,PROXY

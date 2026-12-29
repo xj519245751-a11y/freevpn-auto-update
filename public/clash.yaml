@@ -4,9 +4,63 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: vmess-2
+- name: channel:ext_raw.githubusercontent.com|post_date:2026-12
   type: vmess
-  server: 38.64.138.187
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: '[OpenRay] 🇺🇸US-557'
+  type: vless
+  server: 173.232.182.43
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+- name: US   SHADOWSOCKS-TCP-NTLS - AS-GLOBALTELEHOST  38.121.4
+  type: ss
+  server: 38.121.43.231
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸US_576|2.5MB/s|A004-260618
+  type: vless
+  server: 50.3.39.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: '[OpenRay] 🇺🇸US-1114'
+  type: vless
+  server: 185.215.133.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  flow: xtls-rprx-vision
+- name: vmess-219
+  type: vmess
+  server: 173.232.201.26
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -14,41 +68,45 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸US_2886|1.2MB/s|M003-260806
-  type: ss
-  server: 67.220.85.167
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - vmess-2
-  - 🇺🇸US_2886|1.2MB/s|M003-260806
+  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - '[OpenRay] 🇺🇸US-557'
+  - US   SHADOWSOCKS-TCP-NTLS - AS-GLOBALTELEHOST  38.121.4
+  - 🇺🇸US_576|2.5MB/s|A004-260618
+  - '[OpenRay] 🇺🇸US-1114'
+  - vmess-219
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - vmess-2
+  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - '[OpenRay] 🇺🇸US-557'
+  - US   SHADOWSOCKS-TCP-NTLS - AS-GLOBALTELEHOST  38.121.4
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - vmess-2
-  - 🇺🇸US_2886|1.2MB/s|M003-260806
+  - 🇺🇸US_576|2.5MB/s|A004-260618
+  - '[OpenRay] 🇺🇸US-1114'
+  - vmess-219
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - vmess-2
-  - 🇺🇸US_2886|1.2MB/s|M003-260806
+  - channel:ext_raw.githubusercontent.com|post_date:2026-12
+  - '[OpenRay] 🇺🇸US-557'
+  - US   SHADOWSOCKS-TCP-NTLS - AS-GLOBALTELEHOST  38.121.4
+  - 🇺🇸US_576|2.5MB/s|A004-260618
+  - '[OpenRay] 🇺🇸US-1114'
+  - vmess-219
 rules:
 - MATCH,PROXY

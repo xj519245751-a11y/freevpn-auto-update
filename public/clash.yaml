@@ -4,9 +4,32 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
+- name: vmess-218
+  type: vmess
+  server: 45.43.192.78
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: '[OpenRay] 🇺🇸US-1719'
+  type: vless
+  server: 216.122.186.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  flow: xtls-rprx-vision
 - name: vmess-219
   type: vmess
-  server: 173.232.201.62
+  server: 188.208.48.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -18,6 +41,8 @@ proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
+  - vmess-218
+  - '[OpenRay] 🇺🇸US-1719'
   - vmess-219
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -25,13 +50,14 @@ proxy-groups:
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - vmess-219
+  - vmess-218
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
+  - '[OpenRay] 🇺🇸US-1719'
   - vmess-219
 - name: PROXY
   type: select
@@ -39,6 +65,8 @@ proxy-groups:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
+  - vmess-218
+  - '[OpenRay] 🇺🇸US-1719'
   - vmess-219
 rules:
 - MATCH,PROXY

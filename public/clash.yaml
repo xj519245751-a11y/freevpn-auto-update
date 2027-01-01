@@ -4,23 +4,75 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇺🇸US_2242|561KB/s|M003-260806
-  type: ss
-  server: 169.197.141.195
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: '[OpenRay] 🇺🇸US-633'
+  type: vless
+  server: 173.232.182.43
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+- name: '[OpenRay] 🇺🇸US-2583'
+  type: vless
+  server: 173.249.164.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: 4Mohsen-d1d8590766
+  type: vless
+  server: 216.106.176.112
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: random
+  flow: xtls-rprx-vision
 - name: '@ShadowProxy66 🇺🇸'
   type: ss
-  server: 38.91.100.222
+  server: 142.202.48.77
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸US_1627|787KB/s|B007-260618
+- name: 🇺🇸US_1624|1.1MB/s|A004-260618
+  type: ss
+  server: 162.251.62.63
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[11856][US][0][VLESS][None][ext_raw.githubusercontent.c'
   type: vless
-  server: 67.220.74.45
+  server: 15.204.97.216
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  udp: true
+  tls: true
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: '[OpenRay] 🇺🇸US-1244'
+  type: vless
+  server: 38.91.100.209
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -29,85 +81,50 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
+  client-fingerprint: random
   flow: xtls-rprx-vision
-- name: vmess-219
-  type: vmess
-  server: 139.64.164.3
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 4Mohsen-a83fa9fd51
-  type: vless
-  server: 169.197.141.214
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-- name: 4FreeIran-cc846102e1
-  type: vless
-  server: bounded-crammed.video-streams.org
-  port: 443
-  uuid: 7430b11a-3b3e-4806-9a44-638caf36cabb
-  udp: true
-  tls: true
-  servername: bounded-crammed.video-streams.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: bounded-crammed.video-streams.org
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇺🇸US_2242|561KB/s|M003-260806
+  - '[OpenRay] 🇺🇸US-633'
+  - '[OpenRay] 🇺🇸US-2583'
+  - 4Mohsen-d1d8590766
   - '@ShadowProxy66 🇺🇸'
-  - 🇺🇸US_1627|787KB/s|B007-260618
-  - vmess-219
-  - 4Mohsen-a83fa9fd51
-  - 4FreeIran-cc846102e1
+  - 🇺🇸US_1624|1.1MB/s|A004-260618
+  - '[11856][US][0][VLESS][None][ext_raw.githubusercontent.c'
+  - '[OpenRay] 🇺🇸US-1244'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - 🇺🇸US_2242|561KB/s|M003-260806
+  - '[OpenRay] 🇺🇸US-633'
+  - '[OpenRay] 🇺🇸US-2583'
+  - 4Mohsen-d1d8590766
   - '@ShadowProxy66 🇺🇸'
-  - 🇺🇸US_1627|787KB/s|B007-260618
-  - vmess-219
-  - 4Mohsen-a83fa9fd51
-  - 4FreeIran-cc846102e1
+  - 🇺🇸US_1624|1.1MB/s|A004-260618
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🇺🇸US_2242|561KB/s|M003-260806
+  - '[11856][US][0][VLESS][None][ext_raw.githubusercontent.c'
+  - '[OpenRay] 🇺🇸US-1244'
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - 🇺🇸US_2242|561KB/s|M003-260806
+  - '[OpenRay] 🇺🇸US-633'
+  - '[OpenRay] 🇺🇸US-2583'
+  - 4Mohsen-d1d8590766
   - '@ShadowProxy66 🇺🇸'
-  - 🇺🇸US_1627|787KB/s|B007-260618
-  - vmess-219
-  - 4Mohsen-a83fa9fd51
-  - 4FreeIran-cc846102e1
+  - 🇺🇸US_1624|1.1MB/s|A004-260618
+  - '[11856][US][0][VLESS][None][ext_raw.githubusercontent.c'
+  - '[OpenRay] 🇺🇸US-1244'
 rules:
 - MATCH,PROXY

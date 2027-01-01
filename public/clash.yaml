@@ -4,47 +4,110 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: '[6696][US][0][SS][None][flyv2ray][2026-12-26][2026-12-3'
+- name: 🇺🇸US_2242|561KB/s|M003-260806
   type: ss
-  server: 198.98.53.130
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: eDfN7SODQceIOmIAbtJJtK
-  udp: true
-- name: 🇬🇧GB_50|602KB/s|M003-260806
-  type: ss
-  server: 87.83.1.45
+  server: 169.197.141.195
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
+- name: '@ShadowProxy66 🇺🇸'
+  type: ss
+  server: 38.91.100.222
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸US_1627|787KB/s|B007-260618
+  type: vless
+  server: 67.220.74.45
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: vmess-219
+  type: vmess
+  server: 139.64.164.3
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 4Mohsen-a83fa9fd51
+  type: vless
+  server: 169.197.141.214
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  udp: true
+  tls: true
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: 4FreeIran-cc846102e1
+  type: vless
+  server: bounded-crammed.video-streams.org
+  port: 443
+  uuid: 7430b11a-3b3e-4806-9a44-638caf36cabb
+  udp: true
+  tls: true
+  servername: bounded-crammed.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: bounded-crammed.video-streams.org
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - '[6696][US][0][SS][None][flyv2ray][2026-12-26][2026-12-3'
-  - 🇬🇧GB_50|602KB/s|M003-260806
+  - 🇺🇸US_2242|561KB/s|M003-260806
+  - '@ShadowProxy66 🇺🇸'
+  - 🇺🇸US_1627|787KB/s|B007-260618
+  - vmess-219
+  - 4Mohsen-a83fa9fd51
+  - 4FreeIran-cc846102e1
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
 - name: FAST_LT_200MS
   type: url-test
   proxies:
-  - '[6696][US][0][SS][None][flyv2ray][2026-12-26][2026-12-3'
+  - 🇺🇸US_2242|561KB/s|M003-260806
+  - '@ShadowProxy66 🇺🇸'
+  - 🇺🇸US_1627|787KB/s|B007-260618
+  - vmess-219
+  - 4Mohsen-a83fa9fd51
+  - 4FreeIran-cc846102e1
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
 - name: BACKUP_200_300MS
   type: select
   proxies:
-  - 🇬🇧GB_50|602KB/s|M003-260806
+  - 🇺🇸US_2242|561KB/s|M003-260806
 - name: PROXY
   type: select
   proxies:
   - FAST_LT_200MS
   - AUTO
   - BACKUP_200_300MS
-  - '[6696][US][0][SS][None][flyv2ray][2026-12-26][2026-12-3'
-  - 🇬🇧GB_50|602KB/s|M003-260806
+  - 🇺🇸US_2242|561KB/s|M003-260806
+  - '@ShadowProxy66 🇺🇸'
+  - 🇺🇸US_1627|787KB/s|B007-260618
+  - vmess-219
+  - 4Mohsen-a83fa9fd51
+  - 4FreeIran-cc846102e1
 rules:
 - MATCH,PROXY
